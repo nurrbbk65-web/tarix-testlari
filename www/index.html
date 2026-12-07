@@ -4,40 +4,138 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tarix Testlari</title>
 <style>
-body{margin:0;font-family:sans-serif;background:#10151c;color:#eee;padding:20px}
-.q{font-size:20px;margin:16px 0}
-button{display:block;width:100%;padding:14px;margin:8px 0;font-size:17px;border:0;border-radius:10px;background:#243044;color:#fff;text-align:left}
-.ok{background:#1f7a3d}.no{background:#a12a2a}
-#next{background:#3b82f6;text-align:center}
+body{margin:0;font-family:sans-serif;background:linear-gradient(160deg,#1a1050,#0b3a8c);color:#fff;min-height:100vh}
+#app{padding:18px;max-width:600px;margin:auto}
+h1{text-align:center;font-size:28px;margin:8px 0 16px;color:#ffd23f}
+.card{background:rgba(255,255,255,.12);border-radius:16px;padding:14px;margin:10px 0}
+.big{font-size:21px;text-align:center;font-weight:bold}
+.btn{display:block;width:100%;padding:16px;margin:12px 0;font-size:19px;font-weight:bold;border:0;border-radius:16px;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.o{background:linear-gradient(#ffb020,#ff7a00)}.b{background:linear-gradient(#3aa0ff,#1b5fd6)}
+.p{background:linear-gradient(#a65bff,#6a2bd1)}.g{background:linear-gradient(#34d27b,#16963f)}
+.r{background:linear-gradient(#ff6b6b,#d62d2d)}
+.opt{display:block;width:100%;padding:15px;margin:9px 0;font-size:18px;border:0;border-radius:14px;background:rgba(255,255,255,.18);color:#fff;text-align:left}
+.ok{background:#1f9d4d!important}.no{background:#c93030!important}
+.back{background:none;border:0;color:#ffd23f;font-size:17px;padding:4px 0}
+input{width:100%;box-sizing:border-box;padding:13px 16px;font-size:17px;border:0;border-radius:24px;margin-bottom:10px}
+.chips{display:flex;overflow-x:auto;gap:8px;padding-bottom:6px}
+.chip{flex:none;padding:8px 14px;border-radius:20px;background:rgba(255,255,255,.18);border:0;color:#fff;font-size:15px}
+.chip.on{background:#ffd23f;color:#000}
+.item{display:flex;justify-content:space-between;align-items:center}
+.tt{color:#ffd23f;font-size:19px}.heart{font-size:26px;padding:6px}
+.bar{height:10px;background:rgba(255,255,255,.2);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:#ffd23f}
+.row{display:flex;justify-content:space-between;margin:8px 0}
 </style></head><body>
-<h2>📜 Tarix Testlari</h2>
 <div id="app"></div>
 <script>
-const Q=[
-{q:"Amir Temur qachon tug'ilgan?",o:["1336","1370","1405","1245"],a:0},
-{q:"Amir Temur davlatining poytaxti qaysi shahar?",o:["Buxoro","Samarqand","Xiva","Toshkent"],a:1},
-{q:"Mirzo Ulug'bek rasadxonasi qaysi shaharda qurilgan?",o:["Samarqand","Buxoro","Qarshi","Termiz"],a:0},
-{q:"Bobur qaysi mamlakatda davlat asos solgan?",o:["Eron","Turkiya","Hindiston","Misr"],a:2},
-{q:"O'zbekiston mustaqilligi e'lon qilingan sana?",o:["1991-yil 1-sentabr","1991-yil 31-avgust","1992-yil 8-dekabr","1990-yil 20-iyun"],a:0},
-{q:"O'zbekiston Konstitutsiyasi qachon qabul qilingan?",o:["1991-yil 31-avgust","1992-yil 8-dekabr","1993-yil 1-yanvar","1995-yil 1-may"],a:1},
-{q:"Al-Xorazmiy qaysi fanning asoschisi?",o:["Algebra","Kimyo","Tibbiyot","Astronomiya"],a:0},
-{q:"Buyuk Ipak yo'li qaysi mintaqalarni bog'lagan?",o:["Xitoy va O'rta yer dengizi","Hindiston va Braziliya","Rossiya va Afrika","Yaponiya va Amerika"],a:0},
-{q:"Xorazmshohlar davlatini kim bosib olgan?",o:["Iskandar","Chingizxon","Amir Temur","Arablar"],a:1},
-{q:"Tib qonunlari asari muallifi kim?",o:["Beruniy","Ibn Sino","Farobiy","Navoiy"],a:1}
+const F=[
+{t:"Amir Temur",d:"1336-1405",c:"Shaxslar",x:"Temuriylar davlati asoschisi. Kesh (Shahrisabz) yaqinida tug'ilgan, 1370-yilda taxtga o'tirgan va Samarqandni poytaxt qilgan. 1405-yilda Xitoyga yurish chog'ida O'trorda vafot etgan."},
+{t:"Mirzo Ulug'bek",d:"1394-1449",c:"Shaxslar",x:"Temurning nevarasi, buyuk astronom. Samarqandda rasadxona qurdirgan va yulduzlar jadvali Ziji jadidi Ko'ragoniyni yaratgan. 1449-yilda o'ldirilgan."},
+{t:"Alisher Navoiy",d:"1441-1501",c:"Shaxslar",x:"Hirotda tug'ilgan shoir va davlat arbobi. O'zbek adabiy tilining asoschisi, Xamsa asari muallifi."},
+{t:"Zahiriddin Bobur",d:"1483-1530",c:"Shaxslar",x:"Andijonda tug'ilgan. 1526-yilda Panipat jangida g'alaba qozonib, Hindistonda Boburiylar saltanatiga asos solgan. Boburnoma asari muallifi."},
+{t:"Al-Xorazmiy",d:"IX asr",c:"Shaxslar",x:"Xorazmda tug'ilgan olim. Algebra fanining asoschisi, algoritm atamasi uning nomidan kelib chiqqan. Bag'dodda Bayt ul-Hikmada ishlagan."},
+{t:"Ibn Sino",d:"980-1037",c:"Shaxslar",x:"Buxoro yaqinidagi Afshonada tug'ilgan buyuk tabib va faylasuf. Tib qonunlari asari asrlar davomida Yevropada tibbiyot darsligi bo'lgan."},
+{t:"Jaloliddin Manguberdi",d:"1199-1231",c:"Shaxslar",x:"Xorazmshohlar davlatining so'nggi hukmdori. Chingizxon bosqiniga qarshi qahramonona kurashgan."},
+{t:"Samarqand",d:"Mil. avv. VIII asr",c:"Shaharlar",x:"Dunyoning eng qadimgi shaharlaridan biri, qadimda Marakanda deb atalgan. 2001-yilda UNESCO Jahon merosi ro'yxatiga kiritilgan. Registon, Go'ri Amir va Shohizinda mashhur obidalari."},
+{t:"Buxoro",d:"2500 yildan ortiq",c:"Shaharlar",x:"Somoniylar davlati poytaxti va Ipak yo'lidagi yirik markaz. Tarixiy markazi 1993-yilda UNESCO ro'yxatiga kiritilgan."},
+{t:"Xiva",d:"Qadimgi davr",c:"Shaharlar",x:"Xorazmning mashhur shahri. Ichan qal'a 1990-yilda UNESCO ro'yxatiga kiritilgan, bu O'zbekistondagi birinchi Jahon merosi obyektidir."},
+{t:"Toshkent",d:"2200 yildan ortiq",c:"Shaharlar",x:"Qadimda Chach nomi bilan mashhur bo'lgan. Bugun O'zbekiston poytaxti."},
+{t:"Buyuk Ipak yo'li",d:"Antik davr",c:"Davrlar",x:"Xitoyni O'rta yer dengizi mamlakatlari bilan bog'lagan savdo yo'li. Samarqand, Buxoro va Xiva uning muhim markazlari bo'lgan."},
+{t:"Temuriylar davri",d:"XIV-XV asr",c:"Davrlar",x:"Fan, me'morchilik va adabiyot gullagan Uyg'onish davri. Samarqand va Hirot madaniyat markazlariga aylangan."},
+{t:"Chingizxon istilosi",d:"1219-1221",c:"Voqealar",x:"Mo'g'ullar Movarounnahrga bostirib kirib, 1220-yilda Buxoro va Samarqandni egallagan. Xorazmshohlar davlati qulagan."},
+{t:"Mustaqillik",d:"1991",c:"Voqealar",x:"O'zbekiston mustaqilligi 1991-yil 31-avgustda e'lon qilingan. 1-sentabr Mustaqillik kuni sifatida nishonlanadi."},
+{t:"Konstitutsiya",d:"1992",c:"Voqealar",x:"O'zbekiston Respublikasi Konstitutsiyasi 1992-yil 8-dekabrda qabul qilingan. Bu sana har yili bayram qilinadi."}
 ];
-let i=0,s=0,done=false;
+const Q=[
+["Amir Temur qachon tug'ilgan?","1336","1370","1405","1245"],
+["Temuriylar davlatining poytaxti qaysi shahar?","Samarqand","Buxoro","Xiva","Toshkent"],
+["Ulug'bek rasadxonasi qaysi shaharda qurilgan?","Samarqand","Buxoro","Qarshi","Termiz"],
+["Bobur Hindistonda qaysi sulolaga asos solgan?","Boburiylar","Temuriylar","Shayboniylar","Somoniylar"],
+["O'zbekiston mustaqilligi qachon e'lon qilingan?","1991-yil 31-avgust","1992-yil 8-dekabr","1990-yil 20-iyun","1989-yil 21-oktabr"],
+["Konstitutsiya qachon qabul qilingan?","1992-yil 8-dekabr","1991-yil 31-avgust","1993-yil 1-yanvar","1995-yil 1-may"],
+["Algebra fanining asoschisi kim?","Al-Xorazmiy","Beruniy","Farobiy","Ibn Sino"],
+["Tib qonunlari asari muallifi kim?","Ibn Sino","Beruniy","Farobiy","Navoiy"],
+["Xamsa asarini kim yozgan?","Alisher Navoiy","Bobur","Mashrab","Furqat"],
+["Boburnoma asari muallifi kim?","Bobur","Navoiy","Ulug'bek","Amir Temur"],
+["Bobur Panipat jangida qaysi yili g'alaba qozongan?","1526","1483","1498","1556"],
+["Chingizxon Buxoroni qaysi yili egallagan?","1220","1120","1320","1405"],
+["Xorazmshohlarning so'nggi hukmdori kim?","Jaloliddin Manguberdi","Alouddin Takash","Shayboniyxon","Amir Husayn"],
+["Buyuk Ipak yo'li nimalarni bog'lagan?","Xitoy va O'rta yer dengizi","Rossiya va Braziliya","Yaponiya va Amerika","Hindiston va Avstraliya"],
+["Beruniy qayerda tug'ilgan?","Xorazmda","Buxoroda","Samarqandda","Farg'onada"],
+["Farobiy qaysi laqab bilan mashhur?","Ikkinchi muallim","Birinchi muallim","Hujjatul Islom","Shayx ur-rais"],
+["Al-Jome as-sahih hadis to'plami muallifi kim?","Imom Buxoriy","Imom Termiziy","Imom Moturidiy","Naqshband"],
+["Registon maydoni qaysi shaharda?","Samarqand","Buxoro","Xiva","Shahrisabz"],
+["Ichan qal'a qaysi shaharda?","Xiva","Buxoro","Qo'qon","Termiz"],
+["Xudoyorxon o'rdasi qaysi shaharda?","Qo'qon","Buxoro","Xiva","Toshkent"],
+["Qo'qon xonligi qaysi vodiyda joylashgan?","Farg'ona","Zarafshon","Qashqadaryo","Surxondaryo"],
+["Shayboniylar sulolasi asoschisi kim?","Muhammad Shayboniyxon","Amir Temur","Bobur","Ulug'bek"],
+["Somoniylar davlatining poytaxti qaysi shahar?","Buxoro","Xiva","Termiz","Qarshi"],
+["Toshkent qadimda qanday nomlangan?","Chach","Marakanda","Nasaf","Poykand"],
+["Samarqandning qadimgi nomi nima?","Marakanda","Chach","Kesh","Poykand"],
+["Go'ri Amir maqbarasi qaysi shaharda?","Samarqand","Buxoro","Xiva","Toshkent"],
+["Ulug'bek qaysi yili o'ldirilgan?","1449","1405","1394","1501"],
+["Alisher Navoiy qaysi shaharda tug'ilgan?","Hirot","Samarqand","Buxoro","Andijon"],
+["Bobur qaysi shaharda tug'ilgan?","Andijon","Samarqand","Hirot","Buxoro"],
+["Davlat bayrog'i qachon qabul qilingan?","1991-yil 18-noyabr","1992-yil 8-dekabr","1991-yil 31-avgust","1995-yil 1-may"],
+["Amir Temur qaysi shaharda tug'ilgan?","Kesh (Shahrisabz)","Samarqand","Buxoro","Termiz"],
+["Ibn Sino qayerda tug'ilgan?","Buxoro yaqinida","Xivada","Samarqandda","Toshkentda"]
+];
+const T=[
+["Amir Temur Samarqandni poytaxt qilgan.",true],
+["Al-Xorazmiy Tib qonunlari asarini yozgan.",false],
+["Bobur Andijonda tug'ilgan.",true],
+["Mustaqillik kuni 1-sentabrda nishonlanadi.",true],
+["Registon maydoni Buxoroda joylashgan.",false],
+["Ulug'bek astronom bo'lgan.",true],
+["Ibn Sino Xivada tug'ilgan.",false],
+["Samarqand dunyoning eng qadimgi shaharlaridan biri.",true],
+["Konstitutsiya 1992-yilda qabul qilingan.",true],
+["Navoiy Boburnoma asarini yozgan.",false],
+["Buyuk Ipak yo'li faqat dengiz orqali o'tgan.",false],
+["Xiva Ichan qal'asi UNESCO ro'yxatiga kiritilgan.",true],
+["Chingizxon 1220-yilda Buxoroni egallagan.",true],
+["Temuriylar davlatiga Bobur asos solgan.",false],
+["Toshkent qadimda Chach deb atalgan.",true],
+["Farobiy Ikkinchi muallim laqabi bilan mashhur.",true],
+["Jaloliddin Manguberdi mo'g'ullarga qarshi kurashgan.",true],
+["O'zbekiston mustaqilligi 1995-yilda e'lon qilingan.",false],
+["Qo'qon shahri Farg'ona vodiysida joylashgan.",true],
+["Beruniy Buxoroda tug'ilgan.",false],
+["Somoniylar davlatining poytaxti Buxoro bo'lgan.",true],
+["Boburiylar Hindistonda hukmronlik qilgan.",true]
+];
 const app=document.getElementById("app");
-function show(){
-if(i>=Q.length){app.innerHTML="<div class='q'>Natija: "+s+" / "+Q.length+"</div><button id='next' onclick='i=0;s=0;show()'>Qayta boshlash</button>";return;}
-done=false;const x=Q[i];
-let h="<div>Savol "+(i+1)+"/"+Q.length+"</div><div class='q'>"+x.q+"</div>";
-x.o.forEach((t,k)=>{h+="<button onclick='pick("+k+",this)'>"+t+"</button>"});
-app.innerHTML=h;}
-function pick(k,b){
-if(done)return;done=true;
-const bs=app.querySelectorAll("button");
-bs[Q[i].a].classList.add("ok");
-if(k===Q[i].a)s++;else b.classList.add("no");
-app.insertAdjacentHTML("beforeend","<button id='next' onclick='i++;show()'>Keyingi →</button>");}
-show();
+let favs=[],cat="Barchasi",qs="",qz=[],qi=0,qsc=0,lock=false,cur={};
+try{favs=JSON.parse(localStorage.getItem("fv")||"[]")}catch(e){}
+function sv(){try{localStorage.setItem("fv",JSON.stringify(favs))}catch(e){}}
+function bg(k){try{return +localStorage.getItem(k)||0}catch(e){return 0}}
+function bs(k,v){try{if(v>bg(k))localStorage.setItem(k,v)}catch(e){}}
+function sh(a){return a.slice().sort(()=>Math.random()-.5)}
+function home(){const r=F[Math.floor(Math.random()*F.length)];
+app.innerHTML="<h1>📜 Tarix Testlari</h1><div class='card'><b>💡 Kundalik fakt: "+r.t+"</b><p>"+r.x+"</p></div><button class='btn o' onclick='quiz()'>▶ Test boshlash</button><button class='btn g' onclick='tf()'>✅❌ Ha yoki Yo'q</button><button class='btn b' onclick='facts()'>📚 Ma'lumotlar</button><div class='card'>🏆 Rekord: Test "+bg('bq')+"/10 • Ha/Yo'q "+bg('bt')+"/10</div>";}
+function res(k,again){bs(k,qsc);app.innerHTML="<h1>🏆 Natija</h1><div class='card big'>"+qsc+" / "+qz.length+"</div><div class='card'>"+(qsc>=9?"Ajoyib! Tarix bilimdonisiz! 🌟":qsc>=6?"Yaxshi natija! 👍":"Yana urinib ko'ring! 💪")+"<br>Rekord: "+bg(k)+"</div><button class='btn o' onclick='"+again+"()'>🔄 Qayta o'ynash</button><button class='btn b' onclick='home()'>🏠 Bosh sahifa</button>";}
+function hd(){return "<div class='bar'><i style='width:"+(qi/qz.length*100)+"%'></i></div><div class='row'><span>Savol "+(qi+1)+"/"+qz.length+"</span><span>⭐ "+qsc+"</span></div>";}
+function nx(f){return "<button class='btn p' onclick='qi++;"+f+"()'>Keyingi →</button>";}
+function quiz(){qz=sh(Q).slice(0,10);qi=0;qsc=0;qn();}
+function qn(){if(qi>=qz.length)return res("bq","quiz");lock=false;const x=qz[qi];cur={c:x[1],o:sh(x.slice(1))};
+let h=hd()+"<div class='card big'>"+x[0]+"</div>";
+cur.o.forEach((t,k)=>h+="<button class='opt' onclick='pk(this,"+k+")'>"+t+"</button>");app.innerHTML=h;}
+function pk(b,k){if(lock)return;lock=true;app.querySelectorAll(".opt").forEach((z,j)=>{if(cur.o[j]==cur.c)z.classList.add("ok")});
+if(cur.o[k]==cur.c)qsc++;else b.classList.add("no");app.insertAdjacentHTML("beforeend",nx("qn"));}
+function tf(){qz=sh(T).slice(0,10);qi=0;qsc=0;tn();}
+function tn(){if(qi>=qz.length)return res("bt","tf");lock=false;cur=qz[qi];
+app.innerHTML=hd()+"<div class='card big'>"+cur[0]+"</div><div id='tb'><button class='btn g' onclick='tp(true)'>✅ HA</button><button class='btn r' onclick='tp(false)'>❌ YO'Q</button></div>";}
+function tp(v){if(lock)return;lock=true;const ok=v==cur[1];if(ok)qsc++;
+document.getElementById("tb").innerHTML="<div class='card big "+(ok?"ok":"no")+"'>"+(ok?"✅ To'g'ri!":"❌ Noto'g'ri! Javob: "+(cur[1]?"HA":"YO'Q"))+"</div>"+nx("tn");}
+function facts(){const cs=["Barchasi","❤️ Sevimlilar","Shaxslar","Shaharlar","Voqealar","Davrlar"];
+let h="<button class='back' onclick='home()'>← Orqaga</button><h1>📚 Ma'lumotlar</h1><input id='s' placeholder='🔍 Qidirish...' value='"+qs+"' oninput='qs=this.value;list()'><div class='chips'>";
+cs.forEach(c=>h+="<button class='chip"+(c==cat?" on":"")+"' onclick='cat=\""+c+"\";facts()'>"+c+"</button>");
+app.innerHTML=h+"</div><div id='l'></div>";list();}
+function list(){const e=document.getElementById("l");if(!e)return;
+const r=F.map((f,i)=>({f,i})).filter(o=>(cat=="Barchasi"||(cat.indexOf("Sevimlilar")>=0?favs.includes(o.i):o.f.c==cat))&&(o.f.t+o.f.x).toLowerCase().includes(qs.toLowerCase()));
+e.innerHTML=r.length?r.map(o=>"<div class='card item' onclick='det("+o.i+")'><div><b class='tt'>"+o.f.t+"</b><br><small>"+o.f.d+"</small></div><span class='heart' onclick='event.stopPropagation();fav("+o.i+")'>"+(favs.includes(o.i)?"❤️":"🤍")+"</span></div>").join(""):"<div class='card'>Hech narsa topilmadi</div>";}
+function fav(i){const k=favs.indexOf(i);if(k>=0)favs.splice(k,1);else favs.push(i);sv();list();}
+function det(i){const f=F[i];
+app.innerHTML="<button class='back' onclick='facts()'>← Orqaga</button><h1>"+f.t+"</h1><div class='card'><small>"+f.d+" • "+f.c+"</small><p style='font-size:18px;line-height:1.5'>"+f.x+"</p></div><button class='btn o' onclick='fav("+i+");det("+i+")'>"+(favs.includes(i)?"❤️ Sevimlilardan olish":"🤍 Sevimlilarga qo'shish")+"</button>";}
+home();
 </script></body></html>
