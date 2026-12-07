@@ -5,7 +5,6 @@
 <title>Tarix Testlari</title>
 <style>
 body{margin:0;font-family:sans-serif;background:#10151c;color:#eee;padding:20px}
-h2{margin-top:0}
 .q{font-size:20px;margin:16px 0}
 button{display:block;width:100%;padding:14px;margin:8px 0;font-size:17px;border:0;border-radius:10px;background:#243044;color:#fff;text-align:left}
 .ok{background:#1f7a3d}.no{background:#a12a2a}
@@ -21,9 +20,24 @@ const Q=[
 {q:"Bobur qaysi mamlakatda davlat asos solgan?",o:["Eron","Turkiya","Hindiston","Misr"],a:2},
 {q:"O'zbekiston mustaqilligi e'lon qilingan sana?",o:["1991-yil 1-sentabr","1991-yil 31-avgust","1992-yil 8-dekabr","1990-yil 20-iyun"],a:0},
 {q:"O'zbekiston Konstitutsiyasi qachon qabul qilingan?",o:["1991-yil 31-avgust","1992-yil 8-dekabr","1993-yil 1-yanvar","1995-yil 1-may"],a:1},
-{q:"Al-Xorazmiy qaysi fanning asoschisi hisoblanadi?",o:["Algebra","Kimyo","Tibbiyot","Astronomiya"],a:0},
-{q:"Buyuk Ipak yo'li qaysi mintaqalarni bog'lagan?",o:["Xitoy va O'rta yer den
-cat > package.json << 'EOF'
-{"name":"tarix-testlari","version":"1.0.0","private":true,
-"dependencies":{"@capacitor/core":"^6.2.0","@capacitor/android":"^6.2.0"},
-"devDependencies":{"@capacitor/cli":"^6.2.0"}}
+{q:"Al-Xorazmiy qaysi fanning asoschisi?",o:["Algebra","Kimyo","Tibbiyot","Astronomiya"],a:0},
+{q:"Buyuk Ipak yo'li qaysi mintaqalarni bog'lagan?",o:["Xitoy va O'rta yer dengizi","Hindiston va Braziliya","Rossiya va Afrika","Yaponiya va Amerika"],a:0},
+{q:"Xorazmshohlar davlatini kim bosib olgan?",o:["Iskandar","Chingizxon","Amir Temur","Arablar"],a:1},
+{q:"Tib qonunlari asari muallifi kim?",o:["Beruniy","Ibn Sino","Farobiy","Navoiy"],a:1}
+];
+let i=0,s=0,done=false;
+const app=document.getElementById("app");
+function show(){
+if(i>=Q.length){app.innerHTML="<div class='q'>Natija: "+s+" / "+Q.length+"</div><button id='next' onclick='i=0;s=0;show()'>Qayta boshlash</button>";return;}
+done=false;const x=Q[i];
+let h="<div>Savol "+(i+1)+"/"+Q.length+"</div><div class='q'>"+x.q+"</div>";
+x.o.forEach((t,k)=>{h+="<button onclick='pick("+k+",this)'>"+t+"</button>"});
+app.innerHTML=h;}
+function pick(k,b){
+if(done)return;done=true;
+const bs=app.querySelectorAll("button");
+bs[Q[i].a].classList.add("ok");
+if(k===Q[i].a)s++;else b.classList.add("no");
+app.insertAdjacentHTML("beforeend","<button id='next' onclick='i++;show()'>Keyingi →</button>");}
+show();
+</script></body></html>
