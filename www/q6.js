@@ -1,6 +1,6 @@
 (function(){
 var scr="home",armed=false;
-var P={quiz:"home",cert:"home",tf:"home",facts:"home",books:"home",stats:"home",ai:"home",lesson:"books",dyn:"home",dd:"dyn",cmp:"home",det:"facts",qn:"quiz",tn:"home",exq:"cert",exend:"cert"};
+var P={quiz:"home",cert:"home",tf:"home",facts:"home",books:"home",stats:"home",ai:"home",lesson:"books",dyn:"home",dd:"dyn",cmp:"home",jang:"home",jd:"jang",lug:"home",shx:"home",shd:"shx",det:"facts",qn:"quiz",tn:"home",exq:"cert",exend:"cert"};
 Object.keys(P).concat(["home"]).forEach(function(n){
 var f=window[n];
 window[n]=function(){scr=n;return f.apply(this,arguments);};
