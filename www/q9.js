@@ -1,0 +1,44 @@
+const JM=[];
+const CA="#1f4fbf",CB="#c0392b";
+const TR={w:"#9ec5e8",f:"#9cc58a",h:"#c9b27c",l:"#d8cb9a",t:"#e0c08a"};
+const tx=(x,y,s,c)=>`<text x='${x}' y='${y}' font-size='8' text-anchor='middle' fill='${c||"#222"}' style='paint-order:stroke;stroke:#efe9d2;stroke-width:2px'>${s}</text>`;
+function mp(S){let o="<defs>"+["a","b"].map(s=>{const c=s=="a"?CA:CB;return `<pattern id='pd${s}' width='4' height='4' patternUnits='userSpaceOnUse'><circle cx='2' cy='2' r='1' fill='${c}'/></pattern><pattern id='pk${s}' width='4' height='4' patternUnits='userSpaceOnUse'><rect width='2' height='2' fill='${c}'/><rect x='2' y='2' width='2' height='2' fill='${c}'/></pattern><marker id='m${s}' markerWidth='6' markerHeight='6' refX='5' refY='3' orient='auto'><path d='M0,0L6,3L0,6z' fill='${c}'/></marker>`}).join("")+"</defs>";
+S.forEach(e=>{const t=e[0];
+if(TR[t]){o+=`<rect x='${e[1]}' y='${e[2]}' width='${e[3]}' height='${e[4]}' rx='6' fill='${TR[t]}'/>`;if(e[5])o+=tx(e[1]+e[3]/2,e[2]+e[4]/2+3,e[5],"#35523a");}
+else if(t=="u"){const c=e[1]=="a"?CA:CB,[x,y,w,h]=[e[3],e[4],e[5],e[6]],k=e[2];
+const f=k=="i"||k=="s"?c:k=="k"?`url(#pd${e[1]})`:k=="x"?`url(#pk${e[1]})`:"#fff";
+o+=`<rect x='${x}' y='${y}' width='${w}' height='${h}' rx='${k=="s"?4:0}' fill='${f}' fill-opacity='${k=="c"?.55:1}' stroke='${c}' stroke-width='1.5'/>`;
+if(k=="c")o+=`<line x1='${x}' y1='${y}' x2='${x+w}' y2='${y+h}' stroke='${c}' stroke-width='1.5'/>`;
+if(e[7])o+=tx(x+w/2,y+h+9,e[7],c);}
+else if(t=="r"){const c=e[1]=="a"?CA:CB;o+=`<line x1='${e[2]}' y1='${e[3]}' x2='${e[4]}' y2='${e[5]}' stroke='${c}' stroke-width='2.5' ${e[6]?"stroke-dasharray='4 3'":""} marker-end='url(#m${e[1]})'/>`;}
+else if(t=="q"){const c=e[1]=="a"?CA:CB;o+=`<path d='M${e[2]},${e[3]} Q${e[4]},${e[5]} ${e[6]},${e[7]}' fill='none' stroke='${c}' stroke-width='2.5' ${e[8]?"stroke-dasharray='4 3'":""} marker-end='url(#m${e[1]})'/>`;}
+else if(t=="x")o+=tx(e[1],e[2],e[3]);});
+return `<svg viewBox='0 0 300 200' style='width:100%;border-radius:10px;background:#efe9d2;display:block'>${o}</svg>`;}
+const _jd9=jd;
+jd=function(i){_jd9(i);const m=JM[i];if(!m)return;
+app.querySelector("h1").insertAdjacentHTML("afterend",`<div class='card' style='padding:8px'>${mp(m[6])}<div style='margin-top:8px;font-size:15px'><span style='color:${CA}'>■</span> ${m[0]}<br><span style='color:${CB}'>■</span> ${m[1]}</div><small>▱ otliq &nbsp;■ piyoda &nbsp;⁙ kamonchi &nbsp;▦ maxsus (arbaletchi, aravalar) &nbsp;▬ kema<br>➜ harakat yo'nalishi, uzuq chiziq — manevr yoki yolg'on chekinish. Xarita sxematik, masshtabsiz.</small></div>`);
+app.insertAdjacentHTML("beforeend",`<div class='card'>👥 <b>Taxminiy qo'shin soni</b><br><span style='color:${CA}'>■</span> ${m[0]}: ${m[2]}<br><span style='color:${CB}'>■</span> ${m[1]}: ${m[3]}<br><small>Manbalarda raqamlar farq qiladi.</small></div><div class='card'>🎯 <b>Jang taktikasi</b><br>${m[4]}</div><div class='card'>🧭 <b>Strategik yurish</b><br>${m[5]}</div>`);window.scrollTo(0,0);};
+JM[0]=["Yunonlar (Afina, Plateya)","Fors qo'shini","taxm. 10 000","taxm. 20 000–25 000 (manbalarda farq katta)",
+"Miltiad markazni ataylab zaif, qanotlarni kuchli qilib joylashtirdi. Yunonlar yugurib hujum qildi. Markazda forslar bosib kirdi, ammo qanotlar ularni yengib, markazdagi forslarni ikki tomondan qurshab oldi.",
+"Forslar Marafon ko'rfaziga tushdi. Yunonlar Afinaga boradigan yo'lni to'sib, tepalik etagida turdi. Forslar kuchining bir qismini kemada Afinaga jo'natgach, yunonlar hujum qildi, keyin tezda Afinaga qaytib, flotning tushishiga yo'l qo'ymadi.",
+[["w",236,0,64,200,"Dengiz"],["l",10,4,120,24,"Tog' etagi"],["u","b","s",250,40,12,36,"Fors kemalari"],["u","a","i",100,34,14,40],["u","a","i",104,78,8,44],["u","a","i",100,126,14,40],["u","b","i",178,40,16,34],["u","b","i",178,78,16,44],["u","b","i",178,126,16,34],["r","a",114,54,160,54,0],["r","a",114,146,160,146,0],["r","b",178,100,120,100,0],["r","a",165,60,200,88,1],["r","a",165,140,200,112,1],["x",105,184,"Yunonlar"],["x",190,184,"Fors qo'shini"],["x",40,196,"← Afinaga yo'l"]]];
+JM[1]=["Yunon floti","Fors floti","taxm. 310–380 kema (trirema)","taxm. 600–800 kema (qadimgi manbalar ancha ko'p deydi)",
+"Yunonlar forslarni tor bo'g'ozga tortdi. U yerda fors kemalari bir-biriga xalaqit berdi, ko'pligi ustunlik bermadi. Og'irroq yunon kemalari yon tomondan urib, ularni cho'ktirdi.",
+"Termopil va Artemisiydan keyin afinaliklar shaharni bo'shatib, Salamin oroliga o'tdi. Fors floti Afinani yoqdi. Femistokl peloponnesliklarning chekinish rejasiga qarshi chiqib, jangni aynan Salamin bo'g'ozida berishga erishdi.",
+[["l",0,0,300,38,"Attika qirg'og'i"],["w",0,38,300,94,""],["l",50,132,250,68,"Salamin oroli"],["x",150,50,"← tor bo'g'oz →"],["u","a","s",80,64,10,18],["u","a","s",80,88,10,18],["u","a","s",80,104,10,18,"Yunonlar"],["u","b","s",190,64,10,18],["u","b","s",190,86,10,18],["u","b","s",190,104,10,18,"Forslar"],["u","b","s",222,72,10,18],["u","b","s",222,96,10,18],["r","a",92,74,150,74,0],["r","a",92,112,150,112,0],["r","b",285,95,236,95,0]]];
+JM[2]=["Iskandar Zulqarnayn","Doro III (Ahmoniylar)","taxm. 47 000 (40 000 piyoda, 7 000 otliq)","taxm. 50 000–100 000 (qadimgi manbalar yuz minglab deydi)",
+"Iskandar qanotlarini orqaga egib, ikkinchi qator qo'ydi. O'zi o'ng qanotdagi otliqlari bilan forslarning chap qanotini o'zi tomon tortdi. Fors safida bo'shliq ochilgach, otliq zarbasi bilan Doro tomon yorib kirdi va Doro qochdi.",
+"Iskandar Furot va Dajla daryolaridan o'tdi. Doro o'roqli aravalar va otliq uchun tekis dalani tanladi. Iskandar qo'shinni dam oldirib, jangni kunduzi berdi. G'alabadan keyin Bobil, Suza va Persepol egallandi.",
+[["u","b","c",25,30,55,16],["u","b","i",90,30,120,16],["u","b","c",220,30,55,16],["u","b","x",100,52,100,6],["x",150,26,"Doro III (markaz)"],["x",150,70,"o'roqli aravalar"],["u","a","c",30,140,60,16],["u","a","i",105,140,90,14],["u","a","c",205,146,50,14],["u","a","i",105,158,90,10],["x",150,185,"Iskandar qo'shini"],["q","a",235,142,292,105,200,52,0],["r","b",245,48,285,100,1],["r","b",50,48,50,134,0]]];
+JM[3]=["Karfagen (Gannibal)","Rim respublikasi","taxm. 50 000 (40 000 piyoda, 10 000 otliq)","taxm. 80 000–86 000",
+"Gannibal markazni oldinga bo'rtib turgan yarim oy qilib joyladi va uni asta chekintirdi. Rimliklar ichkariga kirib, siqilib qoldi. Otliqlar rim otliqlarini yengib, orqadan aylanib o'tdi, afrikalik piyodalar esa ikki yondan urdi. Ikki tomonlama qurshov bo'ldi.",
+"Gannibal Alp tog'laridan o'tib Italiyaga kirdi. Rim Fabiy usulida jangdan qochgan edi. Gannibal Kann ombori egallab, rimliklarni jang berishga majbur qildi. Rim qo'shini juda katta talafot ko'rdi (taxm. 50 000–70 000 kishi).",
+[["w",276,0,24,200,"Daryo"],["u","b","c",30,52,40,24],["u","b","i",76,48,150,30],["u","b","c",232,52,40,24],["x",150,40,"Rim legionlari (zich saf)"],["u","a","i",110,94,80,10],["u","a","i",62,110,40,12],["u","a","i",198,110,40,12],["u","a","c",25,120,36,18],["u","a","c",240,120,34,18],["x",150,150,"Gannibal: markaz oldinga bo'rtgan"],["r","b",150,80,150,92,0],["q","a",45,116,150,8,245,50,1],["r","a",70,108,70,82,0],["r","a",230,108,230,82,0]]];
+JM[4]=["Arab-Abbosiy qo'shini","Tan (Xitoy) qo'shini","aniq ma'lumot yo'q (xitoy manbalari ancha ko'p deydi)","taxm. 30 000 (≈10 000 xitoy, qolgani ittifoqchi turk qo'shinlari)",
+"Jang taxminan 5 kun davom etgan. Hal qiluvchi paytda Tan tomonidagi qarluqlar o'z safini o'zgartirib, Tan qo'shinini orqadan urdi. Tan safi buzilib, qo'shin tor-mor bo'ldi.",
+"Tan sarkardasi Gao Syanchji Toshkent (Choch) hukmdorini o'ldirtirdi. Uning yaqinlari arablardan yordam so'radi. Samarqanddan arab qo'shini Talas vodiysiga yetib keldi.",
+[["w",136,0,16,200,"Talas"],["u","a","i",50,60,34,50],["u","a","c",50,116,34,24],["x",70,52,"Abbosiylar"],["u","b","x",172,66,12,50],["u","b","i",186,66,24,50],["x",190,58,"Tan qo'shini"],["u","b","c",236,26,36,22,"Qarluqlar"],["r","a",88,90,168,90,0],["r","a",88,128,168,110,1],["r","a",252,62,224,96,0],["x",252,16,"jang 5 kun davom etgan"]]];
+JM[5]=["Normandiyalik Vilgelm","Angliya qiroli Garold","taxm. 7 000–8 000","taxm. 7 000–8 000",
+"Garold qo'shini tepalikda qalqon devori bo'lib turdi. Normanlar avval kamonchilar, keyin piyoda va otliq bilan hujum qildi, yorib kira olmadi. Normanlarning yolg'on chekinishiga uchgan saksonlar tepalikdan tushib, safini buzdi. Garold jangda halok bo'ldi.",
+"Garold shimolda Stamford-Brij jangida norvegiyaliklarni yengib, bir necha kunda jan­ubga shoshildi. Vilgelm Pevensida qo'nib, tayyor turgan edi. Charchagan Garold qo'shini 14-oktabrda jang qildi.",
+[["l",50,18,200,56,""],["x",150,12,"Senlak tepaligi — Garold qo'shini"],["u","b","i",75,34,150,14],["u","b","i",95,52,110,10],["u","a","k",80,106,140,8],["u","a","i",80,120,140,10],["u","a","c",90,136,120,14],["x",150,172,"Normandiyaliklar (Vilgelm)"],["r","a",105,102,105,78,0],["r","a",195,102,195,78,0],["r","a",150,80,150,100,1],["r","b",235,70,235,98,1]]];

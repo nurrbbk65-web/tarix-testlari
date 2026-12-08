@@ -1,6 +1,6 @@
 const JB=[
 ["Marafon jangi","mil. avv. 490","Gretsiya, Attika (Marafon tekisligi)","Afina va Plateya yunonlari — Ahmoniylar (Fors) qo'shini","Fors shohi Doro I ning Gretsiyaga yurishi, Ioniya yunonlari qo'zg'olonini qo'llab-quvvatlagan Afinadan o'ch olish","Yunonlar g'alaba qozondi, fors qo'shini chekindi"],
-["Salamin dengiz jangi","mil. avv. 480","Gretsiya, Salamin bo'g'ozi","Yunon shahar-davlatlari flotı — Kserks boshchiligidagi Fors floti","Kserksning Gretsiyaga yirik yurishi","Yunonlar dengizda g'alaba qozondi, forslarning yurishi barbod bo'ldi"],
+["Salamin dengiz jangi","mil. avv. 480","Gretsiya, Salamin bo'g'ozi","Yunon shahar-davlatlari floti — Kserks boshchiligidagi Fors floti","Kserksning Gretsiyaga yirik yurishi","Yunonlar dengizda g'alaba qozondi, forslarning yurishi barbod bo'ldi"],
 ["Gavgamela jangi","mil. avv. 331","Hozirgi Iroq shimoli","Iskandar Zulqarnayn — Doro III","Iskandarning Sharqqa yurishi","Iskandar g'alaba qozondi, Ahmoniylar davlati tanazzulga uchradi"],
 ["Kann jangi","mil. avv. 216","Janubiy Italiya","Karfagen (Gannibal) — Rim respublikasi","Ikkinchi Pun urushi, Rim va Karfagen o'rtasidagi raqobat","Gannibal ulkan g'alaba qozondi, ammo Rimni to'liq mag'lub eta olmadi"],
 ["Talas jangi","751","Talas daryosi vodiysi (hozirgi Qirg'iziston-Qozog'iston hududi)","Arab-Abbosiy qo'shini va turk qabilalari — Tan (Xitoy) qo'shini","Markaziy Osiyoda ta'sir uchun kurash","Arablar g'alaba qozondi, Xitoy ta'siri Markaziy Osiyodan chiqarildi. Ba'zi manbalarga ko'ra qog'oz ishlab chiqarish sirlari shundan keyin tarqalgan"],
@@ -12,7 +12,7 @@ const JB=[
 ["Ankara jangi","1402","Ankara yaqini, Turkiya","Amir Temur — Usmoniy sulton Boyazid I","Temur va Usmoniylar o'rtasida Kichik Osiyodagi nizolar","Temur g'alaba qozondi, Boyazid asirga tushdi"],
 ["Konstantinopol qamali","1453","Konstantinopol (hozirgi Istanbul)","Usmoniylar (Mehmed II) — Vizantiya (Konstantin XI)","Usmoniylarning Vizantiya poytaxtini egallash maqsadi","Shahar egallandi, Vizantiya imperiyasi tugadi"],
 ["Panipat jangi","1526","Dehli yaqini, Hindiston","Bobur — Dehli sultoni Ibrohim Lodi","Boburning Hindistonga yurishi","Bobur g'alaba qozondi va Boburiylar saltanatiga asos soldi"],
-["Vaterloo jangi","1815","Belgiya","Napoleon — Angliya (Vellington) va Prussiya (Blyuxer)","Napoleonning 'Yuz kun' davridagi urushi","Napoleon mag'lub bo'ldi va Muqaddas Elena orolga surgun qilindi"],
+["Vaterloo jangi","1815","Belgiya","Napoleon — Angliya (Vellington) va Prussiya (Blyuxer)","Napoleonning 'Yuz kun' davridagi urushi","Napoleon mag'lub bo'ldi va Muqaddas Yelena oroliga surgun qilindi"],
 ["Stalingrad jangi","1942–1943","Stalingrad (hozirgi Volgograd)","SSSR — fashistlar Germaniyasi","Ikkinchi jahon urushida Volga bo'yi va Kavkazga yo'l uchun kurash","SSSR g'alaba qozondi, urushda burilish yasadi"]
 ];
 let jq="",gq="",pq="";
